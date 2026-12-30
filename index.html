@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨年散場決策小工具｜Taipei New Year Exit</title>
+<style>body{font-family:system-ui,sans-serif;background:#0f2e2b;color:#f4f1e6;margin:0;padding:24px}main{max-width:640px;margin:auto}h1{font-size:28px}label{display:block;margin:16px 0 6px}select,input{font-size:18px;padding:8px;border-radius:8px}button{font-size:20px;padding:12px 24px;border-radius:12px;background:#ffd166;border:0;margin-top:20px;cursor:pointer}#out{margin-top:24px;font-size:20px;line-height:1.6}.warn{color:#5eead4;font-size:15px}</style></head>
+<body><main>
+<h1>跨年散場：該走哪一站？</h1>
+<p>北捷連續42小時不收班；1/1 00:00–06:00 從南京三民、臺北小巨蛋進站當趟免費。多走約20分鐘（估計），換車資0元。</p>
+<label>散場去哪個方向？</label>
+<select id="dir"><option value="east">往東（松山／南港）</option><option value="north">往北（士林／淡水）</option><option value="west">往西（板橋／土城）</option><option value="south">往南（新店／中和）</option></select>
+<label>幾點離開？（1/1 時刻）</label>
+<input id="time" type="time" value="00:30">
+<label>願意走幾分鐘？</label>
+<select id="walk"><option>10</option><option selected>20</option><option>30</option></select>
+<label><input id="rain" type="checkbox"> 正在下雨</label>
+<button id="go">幫我決定</button>
+<div id="out"></div>
+<p class="warn">步行時間為估計；本工具沒有即時人潮或班距數據。以臺北市政府／北捷官方公告與現場管制為準。</p>
+<p>胡安格 HUNAG｜做音樂的人，做城市的人</p>
+</main>
+<script type="module">
+import { recommend, summaryText } from "./src/exit.js";
+document.getElementById("go").onclick = () => {
+  const r = recommend({
+    direction: document.getElementById("dir").value,
+    time: document.getElementById("time").value || "00:30",
+    rain: document.getElementById("rain").checked,
+    walkToleranceMin: Number(document.getElementById("walk").value),
+  });
+  document.getElementById("out").textContent = summaryText(r);
+};
+</script></body></html>

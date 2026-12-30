@@ -1,0 +1,1 @@
+{"description":"Taipei New Year's Eve dispersal decision helper: which MRT station to walk to after the countdown. 跨年散場決策小工具：倒數完該走哪一站。","license":"MIT","main":"src/exit.js","name":"taipei-newyear-exit","scripts":{"demo":"node examples/demo.mjs","test":"node --test"},"type":"module","version":"1.0.0"}
